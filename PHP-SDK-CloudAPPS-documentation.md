@@ -120,21 +120,6 @@ Once the user is redirected to your redirect URI, you'll receive in the query st
 $code = $_GET['code'];  
 $accessTokenData = $oAuth2->getAccessToken($code);
 ```
-### Debugging
-The model method **toArray()** returns the request API data. This information contains all data that will be used for API call. Look at the example below.
-```
-use CloudPrinter\CloudApps\Client\CloudAppsClient;
-use CloudPrinter\CloudApps\Model\Order;
-
-$accessToken = '***';
-$client = new CloudAppsClient($accessToken);
-
-$order = new Order();
-.............
-var_dump($order->toArray());
-
-$client->order->create($order);
-```
 
 ### Error Handling
 #### API errors.
@@ -181,6 +166,22 @@ try {
 } catch (ValidationException $e) {  
   print_r($e->getValidationMessages());  
 }
+```
+
+### Debugging
+The model method **toArray()** returns the request API data. This information contains all data that will be used for API calls. Look at the example below.
+```
+use CloudPrinter\CloudApps\Client\CloudAppsClient;
+use CloudPrinter\CloudApps\Model\Order;
+
+$accessToken = '***';
+$client = new CloudAppsClient($accessToken);
+
+$order = new Order();
+.............
+var_dump($order->toArray());
+
+$client->order->create($order);
 ```
 
 <a name="examples"/>
